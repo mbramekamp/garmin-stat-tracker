@@ -36,11 +36,17 @@ class StatInterface(App):
 
         yield Header(show_clock=True, name="Statistical Interface")
         yield Static(content="Garmin Statistical Interface for viewing enhanced data!", classes="header-card")
-        yield Static(content=f"Average HR:\n{average_heart_rate[0]:.2f}", classes="card", expand=True)
-        yield Static(content=f"Average Distance:\n{average_distance[0]:.2f}", classes="card", expand=True)
-        yield Static(content=f"Average Speed:\n{average_speed[0]:.2f}", classes="card", expand=True)
-        yield Static(content=f"Average Pace (min/km):\n{average_pace[0]:.2f}", classes="card", expand=True)
+        yield Static(content=f"{average_heart_rate[0]:.2f}bpm", classes="card", id="hr")
+        yield Static(content=f"{average_distance[0]:.2f}km", classes="card", id="dist")
+        yield Static(content=f"{average_speed[0]:.2f}km/h", classes="card", id="speed")
+        yield Static(content=f"{average_pace[0]:.2f}min/km", classes="card", id="pace")
         yield Footer()
+    
+    def on_mount(self) -> None:
+        self.query_one("#hr", Static).border_title = "Average Heart Rate"
+        self.query_one("#dist", Static).border_title = "Average Activity Distance"
+        self.query_one("#speed", Static).border_title = "Average Speed"
+        self.query_one("#pace", Static).border_title = "Average Pace /km"
 
 if __name__ == "__main__":
     app = StatInterface()

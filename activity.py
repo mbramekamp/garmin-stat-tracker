@@ -30,9 +30,9 @@ class Activity():
                 duration: datetime,
                 ):
         self.sport_type = sport[0].get("sport", None)
-        self.distance = distance_series.max()
+        self.distance = distance_series.max() / 1000
         self.duration = duration
-        self.pace = float(duration) / (distance_series.max() / 1000) 
+        self.pace = float(duration) / (self.distance) 
         self.average_heart_rate = int(heart_rate.median())
         self.max_heart_rate = int(heart_rate.max())
         self.min_heart_rate = int(heart_rate.min())
