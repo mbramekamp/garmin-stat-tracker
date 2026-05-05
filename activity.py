@@ -6,6 +6,7 @@ class Activity():
     distance: float
     duration: datetime
     sport_type: str
+    pace: float
 
     average_heart_rate: int
     max_heart_rate: int
@@ -26,11 +27,12 @@ class Activity():
                 heart_rate: pd.Series,
                 speed: pd.Series,
                 altitude: pd.Series,
-                duration: datetime
+                duration: datetime,
                 ):
         self.sport_type = sport[0].get("sport", None)
         self.distance = distance_series.max()
         self.duration = duration
+        self.pace = float(duration) / (distance_series.max() / 1000) 
         self.average_heart_rate = int(heart_rate.median())
         self.max_heart_rate = int(heart_rate.max())
         self.min_heart_rate = int(heart_rate.min())
@@ -46,6 +48,7 @@ class Activity():
             f"sport type: {self.sport_type}\n"
             f"distance: {self.distance}\n"
             f"duration: {self.duration}"
+            f"pace: {self.pace}"
             f"average heart rate: {self.average_heart_rate}\n"
             f"max heart rate: {self.max_heart_rate}\n"
             f"min heart rate: {self.min_heart_rate}\n"

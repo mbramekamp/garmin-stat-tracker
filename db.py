@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS activity(
     sport_type TEXT,
     duration DATETIME,
     distance NUMERIC,
+    pace NUMERIC,
     average_heart_rate INTEGER,
     max_heart_rate INTEGER,
     min_heart_rate INTEGER,

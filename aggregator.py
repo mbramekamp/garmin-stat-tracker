@@ -9,8 +9,6 @@ class Aggregator():
         heart_rate = []
         altitude = []
 
-        print(records[-1])
-
         for r in records:
             distance.append(r.get("distance", None))
             speed.append(r.get("speed", None))
