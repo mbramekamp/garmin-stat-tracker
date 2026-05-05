@@ -1,0 +1,25 @@
+Screen {
+    layout: grid;
+    grid-size: 3 3;
+    grid-rows: 1fr 2fr 2fr;
+    grid-gutter: 1;
+}
+
+.card {
+    background: darkblue;
+    border: heavy dodgerblue;
+}
+
+.header-card {
+    border: ascii dodgerblue;
+    background: darkblue;
+    row-span: 1;
+    column-span: 3;
+}
+
+
+.data-table {
+    row-span: 3;
+    column-span: 3;
+}
+
