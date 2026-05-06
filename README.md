@@ -76,7 +76,6 @@ garmin-stat-tracker/
 
 ## Roadmap
 
-- Duplicate file detection to avoid re-importing activities
-- Multi-user support with separate SQLite databases per user
 - USB auto-detection for direct import from Garmin devices
 - Cycling and HIIT-specific metric views
+- Heart Rate, Body Battery, Sleep Score stats in Dashboard
