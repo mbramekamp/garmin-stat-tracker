@@ -6,8 +6,12 @@ class Connector():
 
     def initialize_database(self, username: str) -> bool:
         
-        
-        
+        for dirpath, dirnames, filenames in os.walk("./databases"):
+            for filename in filenames:
+                if filename in username:
+                    print(f"Database for User: {username} already exists")
+                    return False
+
         try:
             connection = sqlite3.connect(f"./databases/{username}.db")
             cursor = connection.cursor()
@@ -31,19 +35,43 @@ class Connector():
                 )
             """)
 
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS files(
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    filename TEXT
+                )
+            """)
+
             connection.commit()
             connection.close()
             return True
 
         except Exception as e:
-            connection.close()
             print(f"Failed to create database")
             return False
         
 
-    def persist_activity_in_db(self, activity: Activity) -> bool:
+    def persist_files_in_db(self, username: str, filename: str) -> bool:
         try:
-            connection = sqlite3.connect("mats.db")
+            connection = sqlite3.connect(f"./databases/{username}.db")
+            cursor = connection.cursor()
+
+            cursor.execute("""
+                INSERT INTO files(filename) VALUES (?)
+            """, (filename,))
+
+            connection.commit()
+            connection.close()
+
+            return True
+        
+        except Exception as e:
+            print(f"Error while persisting filename into db: {e}")
+            return False
+
+    def persist_activity_in_db(self, activity: Activity, username: str) -> bool:
+        try:
+            connection = sqlite3.connect(f"./databases/{username}.db")
             cursor = connection.cursor()
 
             cursor.execute("""
@@ -56,15 +84,14 @@ class Connector():
             return True
         except Exception as e:
 
-            connection.close()
             print(f"Error while persisting activity in db: {e}")
 
             return False
 
-    def fetch_all_running(self):
+    def fetch_all_running(self, username: str):
 
         try:
-            connection = sqlite3.connect("mats.db")
+            connection = sqlite3.connect(f"./databases/{username}.db")
             cursor = connection.cursor()
 
             result =  cursor.execute("""
@@ -74,12 +101,11 @@ class Connector():
             return result.fetchall()
 
         except Exception as e:
-            connection.close()
             print(f"Error while fetching activities from db: {e}")
 
-    def fetch_average_heart_rate_for_all(self):
+    def fetch_average_heart_rate_for_all(self, username: str):
         try:
-            connection = sqlite3.connect("mats.db")
+            connection = sqlite3.connect(f"./databases/{username}.db")
             cursor = connection.cursor()
 
             result = cursor.execute("""
@@ -90,12 +116,11 @@ class Connector():
         
         except Exception as e:
 
-            connection.close()
             print(f"Error while fetching activities from db: {e}")
 
-    def fetch_average_distance_for_all(self):
+    def fetch_average_distance_for_all(self, username: str):
         try:
-            connection = sqlite3.connect("mats.db")
+            connection = sqlite3.connect(f"./databases/{username}.db")
             cursor = connection.cursor()
 
             result = cursor.execute("""
@@ -106,12 +131,11 @@ class Connector():
         
         except Exception as e:
 
-            connection.close()
             print(f"Error while fetching activities from db: {e}")
 
-    def fetch_average_speed_for_all(self):
+    def fetch_average_speed_for_all(self, username: str):
         try: 
-            connection = sqlite3.connect("mats.db")
+            connection = sqlite3.connect(f"./databases/{username}.db")
             cursor = connection.cursor()
 
             result = cursor.execute("""
@@ -122,12 +146,11 @@ class Connector():
 
         except Exception as e:
 
-            connection.close()
             print(f"Error while fetching activities from db: {e}")
 
-    def fetch_average_pace_for_all(self):
+    def fetch_average_pace_for_all(self, username: str):
         try: 
-            connection = sqlite3.connect("mats.db")
+            connection = sqlite3.connect(f"./databases/{username}.db")
             cursor = connection.cursor()
 
             result = cursor.execute("""
@@ -138,5 +161,20 @@ class Connector():
         
         except Exception as e:
 
-            connection.close()
             print(f"Error while fetching activities from db: {e}")
+
+    def fetch_all_read_files(self, username: str):
+        
+        try:
+            connection = sqlite3.connect(f"./databases/{username}.db")
+            cursor = connection.cursor()
+
+            result = cursor.execute("""
+                SELECT filename FROM files
+            """)
+
+            return result.fetchall()
+        
+        except Exception as e:
+            
+            print(f"Error while fetching files from db: {e}")
